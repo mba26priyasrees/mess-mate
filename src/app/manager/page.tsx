@@ -13,6 +13,7 @@ const COL = { yes: '#1F6F54', no: '#E8725A', away: '#2A8C9A', silent: '#c9bfa6' 
 export default function Manager() {
   const app = useApp(); const { state, today } = app;
   const [date, setDate] = useState(addDays(today, 1));
+  if (app.cloud && !app.isManager) return <main className="app"><Link href="/me" className="back">← Back</Link><div className="card"><b>Manager access only</b><div className="kc">Ask the mess committee to add your email.</div></div></main>;
   const days = Array.from({ length: 7 }, (_, i) => addDays(today, i));
   const outlook = days.map(d => ({ d, away: Math.round(MEALS.reduce((s, m) => s + groupsFor(d, m.id, state).away, 0) / 4) }));
   const maxAway = Math.max(...outlook.map(o => o.away));
