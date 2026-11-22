@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isManager() {
+      return signedIn() && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/managers/$(request.auth.token.email.lower()));
+    }
+
+    // A student reads and writes only their own record (max ~1 MB per document by Firestore limit).
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    // Manager allowlist: document id = lowercase email. Add and remove in the Firebase console only.
+    match /managers/{email} {
+      allow read: if signedIn() && request.auth.token.email != null && email == request.auth.token.email.lower();
+      allow write: if false;
+    }
+    // Published menus: everyone signed in can read, only managers write.
+    match /menus/{date} {
+      allow read: if signedIn();
+      allow write: if isManager();
+    }
+    // Counts, plans, actuals, agent state: managers only (the server uses the Admin SDK and bypasses rules).
+    match /counts/{id}  { allow read: if isManager(); allow write: if false; }
+    match /plans/{id}   { allow read, write: if isManager(); }
+    match /actuals/{id} { allow read, write: if isManager(); }
+    match /overrides/{id} { allow read, create: if isManager(); allow update, delete: if false; }
+    match /agent/{id}   { allow read: if isManager(); allow write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
