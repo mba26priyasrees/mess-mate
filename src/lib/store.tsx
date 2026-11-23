@@ -4,7 +4,7 @@ import { Actual, AwayEntry, MealId, MenuItem, Profile, Rsvp, State, WeeklyAway }
 import { addDays, dateKey } from './time';
 import { statusFor, streak as calcStreak } from './status';
 import { fb, fbEnabled } from './firebase';
-import { GoogleAuthProvider, User, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail, signInWithEmailLink, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
+import { GoogleAuthProvider, User, createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
 import { collection, deleteDoc, doc, documentId, getDoc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
 
 const KEY = 'mess.demand.v1';
@@ -15,7 +15,6 @@ function seed(): State {
   return {
     profile: { name: 'Priya', diet: 'egg', tracking: true, kcalLow: 2000, kcalHigh: 2450 },
     away: [], weekly: [], rsvp: {}, logs: {},
-    // demo seed: three recent active days so the streak chip has something to show
     activity: [addDays(today, -3), addDays(today, -2), addDays(today, -1)],
     overrides: {}, actuals: {}, clockOffsetMin: null,
   };
@@ -32,21 +31,18 @@ interface Api {
   publishMenu: (date: string, meal: MealId, items: MenuItem[] | null) => void;
   setActual: (date: string, meal: MealId, a: Actual) => void;
   setClockOffset: (min: number | null) => void; reset: () => void;
-  // Firebase mode
-  cloud: boolean; sendLink: (email: string) => Promise<void>; user: User | null; isManager: boolean; signIn: () => Promise<void>; signOut: () => Promise<void>; synced: boolean;
+  cloud: boolean; signInEmail: (email: string, pass: string) => Promise<void>; user: User | null; isManager: boolean; signIn: () => Promise<void>; signOut: () => Promise<void>; synced: boolean;
 }
 const Ctx = createContext<Api | null>(null);
 export const useApp = () => { const c = useContext(Ctx); if (!c) throw new Error('no store'); return c; };
 
-// NOTE: this whole provider is the data layer. Swap localStorage for Firestore reads/writes here
-// (auth user -> /users/{uid}, rsvp/away -> /signals, menu -> /menus/{date}) and the screens stay unchanged.
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>(seed);
   const [ready, setReady] = useState(false);
   const [tick, setTick] = useState(0);
   const [user, setUser] = useState<User | null>(null);
   const [isManager, setIsManager] = useState(false);
-  const [synced, setSynced] = useState(false);          // true once this user's cloud data has been loaded
+  const [synced, setSynced] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -56,25 +52,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setReady(true);
       return () => clearInterval(t);
     }
-    const { auth } = fb();
-    if (isSignInWithEmailLink(auth, window.location.href)) {      // student tapped the emailed link
-      let em = ''; try { em = localStorage.getItem('mess.emailForSignIn') || ''; } catch { /* ignore */ }
-      if (!em) em = window.prompt('Confirm your email to finish signing in') || '';
-      if (em) signInWithEmailLink(auth, em, window.location.href).then(() => { try { localStorage.removeItem('mess.emailForSignIn'); } catch { /* ignore */ } window.history.replaceState({}, '', '/'); }).catch(() => { /* shows login again */ });
-    }
     const off = onAuthStateChanged(fb().auth, u => { setUser(u); if (!u) { setSynced(false); setIsManager(false); } setReady(true); });
     return () => { clearInterval(t); off(); };
   }, []);
   useEffect(() => { if (ready && !fbEnabled) try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } }, [state, ready]);
 
-  // ---- cloud: load this student's data, manager role, published menus, actuals ----
   useEffect(() => {
     if (!fbEnabled || !user) return;
     const { db } = fb(); let dead = false; const offs: (() => void)[] = [];
     (async () => {
       const snap = await getDoc(doc(db, 'users', user.uid));
       const base = seed();
-      const mine = snap.exists() ? (snap.data() as Partial<State>) : { profile: { ...base.profile, name: (user.displayName || 'Student').split(' ')[0] }, activity: [] };
+      const rawName = user.displayName || (user.email ? user.email.split('@')[0] : 'Student');
+      const fallbackName = rawName.split(' ')[0];
+      const mine = snap.exists() ? (snap.data() as Partial<State>) : { profile: { ...base.profile, name: fallbackName }, activity: [] };
       if (!dead) { setState(s => ({ ...s, ...mine, profile: { ...base.profile, ...(mine.profile || {}) }, away: mine.away || [], weekly: mine.weekly || [], rsvp: mine.rsvp || {}, logs: mine.logs || {}, activity: mine.activity || [] })); setSynced(true); }
       const em = (user.email || '').toLowerCase();
       const mgr = em ? (await getDoc(doc(db, 'managers', em))).exists() : false;
@@ -82,7 +73,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const from = addDays(dateKey(new Date()), -1);
       offs.push(onSnapshot(query(collection(db, 'menus'), where(documentId(), '>=', from)), qs => {
         const o: State['overrides'] = {}; qs.forEach(d => { o[d.id] = d.data() as State['overrides'][string]; }); setState(s => ({ ...s, overrides: o }));
-      }, () => { /* offline or rules: keep default menu */ }));
+      }, () => { /* ignore */ }));
       if (mgr) offs.push(onSnapshot(query(collection(db, 'actuals'), where(documentId(), '>=', addDays(from, -14))), qs => {
         const a: State['actuals'] = {}; qs.forEach(d => { const [dt, m] = d.id.split('_'); a[`${dt}|${m}`] = d.data() as Actual; }); setState(s => ({ ...s, actuals: a }));
       }, () => { /* ignore */ }));
@@ -90,7 +81,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => { dead = true; offs.forEach(f => f()); };
   }, [user]);
 
-  // ---- cloud: save this student's data (debounced; old entries pruned so the document stays small) ----
   useEffect(() => {
     if (!fbEnabled || !user || !synced) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
@@ -119,8 +109,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLog: (date, meal, log) => mutate(s => ({ ...s, logs: { ...s.logs, [`${date}|${meal}`]: log } })),
     setProfile: p => plain(s => ({ ...s, profile: { ...s.profile, ...p } })),
     publishMenu: (date, meal, items) => {
-      const day = { ...(state.overrides[date] || {}) }; if (items) day[meal] = items; else delete day[meal];
-      plain(s => { const o = { ...s.overrides }; if (Object.keys(day).length) o[date] = day; else delete o[date]; return { ...s, overrides: o }; });
+      let day: Record<string, MenuItem[]> = {};
+      plain(s => { const next = { ...(s.overrides[date] || {}) }; if (items) next[meal] = items; else delete next[meal]; day = next; const o = { ...s.overrides }; if (Object.keys(next).length) o[date] = next; else delete o[date]; return { ...s, overrides: o }; });
       if (fbEnabled && isManager) { const r = doc(fb().db, 'menus', date); (Object.keys(day).length ? setDoc(r, day) : deleteDoc(r)).catch(() => { /* queued offline */ }); }
     },
     setActual: (date, meal, a) => {
@@ -132,7 +122,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     cloud: fbEnabled, user, isManager, synced,
     signIn: async () => { await signInWithPopup(fb().auth, new GoogleAuthProvider()); },
     signOut: async () => { await fbSignOut(fb().auth); },
-    sendLink: async email => { await sendSignInLinkToEmail(fb().auth, email, { url: window.location.origin + '/', handleCodeInApp: true }); try { localStorage.setItem('mess.emailForSignIn', email); } catch { /* ignore */ } },
+    signInEmail: async (email, pass) => {
+      const auth = fb().auth;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e: unknown) {
+        const code = (e as { code?: string })?.code;
+        if (code === 'auth/user-not-found' || code === 'auth/invalid-credential') {
+          await createUserWithEmailAndPassword(auth, email, pass);
+        } else {
+          throw e;
+        }
+      }
+    },
   };
   if (!ready || (fbEnabled && user && !synced)) return <div className="splash"><div className="splash-emoji">🍛</div></div>;
   if (fbEnabled && !user) return <Ctx.Provider value={api}><Login /></Ctx.Provider>;
@@ -140,19 +142,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 }
 
 function Login() {
-  const { signIn, sendLink } = useApp(); const [err, setErr] = useState(''); const [email, setEmail] = useState(''); const [sent, setSent] = useState(false);
+  const { signIn, signInEmail } = useApp();
+  const [err, setErr] = useState('');
+  const [email, setEmail] = useState('');
+  const [pass, setPass] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const handleEmail = async () => {
+    setErr('');
+    setBusy(true);
+    try {
+      await signInEmail(email.trim(), pass);
+    } catch (e: unknown) {
+      const code = (e as { code?: string })?.code;
+      if (code === 'auth/wrong-password' || code === 'auth/email-already-in-use') {
+        setErr('Incorrect password for this email.');
+      } else if (code === 'auth/weak-password') {
+        setErr('Password must be at least 6 characters.');
+      } else {
+        setErr(`Sign-in failed (${code || 'check email & password'}).`);
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
-    <div className="splash" style={{ flexDirection: 'column', gap: 14, padding: 24, textAlign: 'center' }}>
-      <div className="splash-emoji">🍛</div>
-      <h1 style={{ margin: 0 }}>Mess Mate</h1>
-      <p style={{ margin: 0, color: 'var(--ink2)', maxWidth: 280 }}>Tell the mess when you are away so less food is wasted. Staff only see counts, never names.</p>
-      {sent ? <p style={{ maxWidth: 280 }}><b>Check your inbox</b><br />We sent a sign-in link to {email}. Open it on this phone.</p> : <>
-        <button className="btn" onClick={() => signIn().catch(e => setErr(e?.code === 'auth/popup-closed-by-user' ? '' : `Google sign-in failed (${e?.code || e?.message || 'unknown'}). Use email instead.`))}>Continue with Google</button>
-        <div style={{ width: '100%', maxWidth: 280, display: 'grid', gap: 8 }}>
-          <input className="field" type="email" placeholder="your email" value={email} onChange={e => setEmail(e.target.value)} />
-          <button className="btn ghost" disabled={!email.includes('@')} onClick={() => sendLink(email.trim()).then(() => setSent(true)).catch(() => setErr('Could not send the link. Check the email and try again.'))}>Email me a sign-in link</button>
-        </div></>}
-      {err && <small style={{ color: 'var(--coral)' }}>{err}</small>}
-    </div>
-  );
-}
