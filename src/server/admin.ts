@@ -16,7 +16,7 @@ export const adminAuth = () => getAuth(app());
 
 /** Who may call the agent routes: the cron job / a test call with CRON_SECRET, or a signed-in manager (Bearer ID token). */
 export async function authorize(req: Request): Promise<{ ok: true; who: string } | { ok: false; status: number; error: string }> {
-  const secret = process.env.CRON_SECRET, h = req.headers.get('authorization') || '', q = new URL(req.url).searchParams.get('secret');
+  const secret = (process.env.CRON_SECRET || '').trim(), h = (req.headers.get('authorization') || '').trim(), q = (new URL(req.url).searchParams.get('secret') || '').trim();
   if (secret && (h === `Bearer ${secret}` || q === secret)) return { ok: true, who: 'cron' };
   if (h.startsWith('Bearer ')) {
     try {
