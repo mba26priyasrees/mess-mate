@@ -147,7 +147,7 @@ function Login() {
       <h1 style={{ margin: 0 }}>Mess Mate</h1>
       <p style={{ margin: 0, color: 'var(--ink2)', maxWidth: 280 }}>Tell the mess when you are away so less food is wasted. Staff only see counts, never names.</p>
       {sent ? <p style={{ maxWidth: 280 }}><b>Check your inbox</b><br />We sent a sign-in link to {email}. Open it on this phone.</p> : <>
-        <button className="btn" onClick={() => signIn().catch(e => setErr(e?.code === 'auth/popup-closed-by-user' ? '' : 'Google sign-in is not available. Use email instead.'))}>Continue with Google</button>
+        <button className="btn" onClick={() => signIn().catch(e => setErr(e?.code === 'auth/popup-closed-by-user' ? '' : `Google sign-in failed (${e?.code || e?.message || 'unknown'}). Use email instead.`))}>Continue with Google</button>
         <div style={{ width: '100%', maxWidth: 280, display: 'grid', gap: 8 }}>
           <input className="field" type="email" placeholder="your email" value={email} onChange={e => setEmail(e.target.value)} />
           <button className="btn ghost" disabled={!email.includes('@')} onClick={() => sendLink(email.trim()).then(() => setSent(true)).catch(() => setErr('Could not send the link. Check the email and try again.'))}>Email me a sign-in link</button>
