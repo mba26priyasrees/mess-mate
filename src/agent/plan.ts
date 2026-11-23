@@ -6,7 +6,7 @@ import { LOW_DATA_WIDEN } from './config';
 import { explainDish, explainMeal, explainPurchase, qtyText } from './explain';
 
 export interface PlanLine { dishId: string; dish: string; kg: number; qty: string; reason: string }
-export interface MealPlan { expectedDiners: number; likelyLow: number; likelyHigh: number; explanation: string; muUsed: number; lines: PlanLine[] }
+export interface MealPlan { sig: Sig; expectedDiners: number; likelyLow: number; likelyHigh: number; explanation: string; muUsed: number; lines: PlanLine[] }
 export interface DayPlan { date: string; status: 'draft'; lowData: boolean; note: string | null; meals: Partial<Record<Meal, MealPlan>>; purchases: Record<string, { everyDays: number; qty: number; reason: string }> }
 
 export function planDay(s: AgentState, c: Ahead, i: number): DayPlan {
@@ -18,7 +18,7 @@ export function planDay(s: AgentState, c: Ahead, i: number): DayPlan {
     const lines: PlanLine[] = [];
     items.forEach((it, x) => { const d = DISHES[it.d]; if (d.cat === 'Fixed' || kg[x] < 1) return; lines.push({ dishId: it.d, dish: d.name, kg: Math.round(kg[x] * 10) / 10, qty: qtyText(it.d, kg[x]), reason: explainDish(s, it, mu, wide) }); });
     lines.sort((a, b) => b.kg - a.kg);
-    meals[m] = { expectedDiners: Math.round(mu), likelyLow: Math.round(lo), likelyHigh: Math.round(hi), muUsed: mu, explanation: explainMeal(s, date, m, sig, mu, flag), lines };
+    meals[m] = { sig, expectedDiners: Math.round(mu), likelyLow: Math.round(lo), likelyHigh: Math.round(hi), muUsed: mu, explanation: explainMeal(s, date, m, sig, mu, flag), lines };
   }
   const purchases: DayPlan['purchases'] = {};
   for (const ing of Object.keys(INGR)) {
