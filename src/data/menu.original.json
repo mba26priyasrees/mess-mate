@@ -1,0 +1,1512 @@
+{
+ "dishes": {
+  "aloo-paratha": {
+   "id": "aloo-paratha",
+   "name": "Aloo paratha",
+   "emoji": "\ud83e\uded3",
+   "cat": "Breakfast main",
+   "diet": "veg",
+   "kcal": 260,
+   "protein": 6,
+   "fibre": 3,
+   "take": 0.9,
+   "usualG": 140,
+   "unit": {
+    "kind": "piece",
+    "label": "paratha",
+    "g": 140
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "onion-rice": {
+   "id": "onion-rice",
+   "name": "Onion rice",
+   "emoji": "\ud83c\udf5a",
+   "cat": "Rice",
+   "diet": "veg",
+   "kcal": 150,
+   "protein": 3,
+   "fibre": 1,
+   "take": 0.7,
+   "usualG": 160,
+   "unit": {
+    "kind": "serving",
+    "label": "scoop",
+    "g": 80
+   },
+   "usualQty": 2.0,
+   "estimate": true
+  },
+  "beans-aloo-fry": {
+   "id": "beans-aloo-fry",
+   "name": "Beans-aloo fry",
+   "emoji": "\ud83e\udedb",
+   "cat": "Veg curry",
+   "diet": "veg",
+   "kcal": 90,
+   "protein": 2,
+   "fibre": 3,
+   "take": 0.8,
+   "usualG": 90,
+   "unit": {
+    "kind": "bowl",
+    "label": "bowl",
+    "g": 90
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "aloo-bhujiya": {
+   "id": "aloo-bhujiya",
+   "name": "Aloo bhujiya",
+   "emoji": "\ud83e\udd54",
+   "cat": "Veg curry",
+   "diet": "veg",
+   "kcal": 120,
+   "protein": 2,
+   "fibre": 2,
+   "take": 0.75,
+   "usualG": 90,
+   "unit": {
+    "kind": "bowl",
+    "label": "bowl",
+    "g": 90
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "aloo-chokha-fry": {
+   "id": "aloo-chokha-fry",
+   "name": "Aloo chokha fry",
+   "emoji": "\ud83e\udd54",
+   "cat": "Veg curry",
+   "diet": "veg",
+   "kcal": 110,
+   "protein": 2,
+   "fibre": 2,
+   "take": 0.75,
+   "usualG": 90,
+   "unit": {
+    "kind": "bowl",
+    "label": "bowl",
+    "g": 90
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "aloo-tomato-sabji": {
+   "id": "aloo-tomato-sabji",
+   "name": "Aloo tomato sabji",
+   "emoji": "\ud83c\udf45",
+   "cat": "Veg curry",
+   "diet": "veg",
+   "kcal": 90,
+   "protein": 2,
+   "fibre": 2,
+   "take": 0.8,
+   "usualG": 100,
+   "unit": {
+    "kind": "bowl",
+    "label": "bowl",
+    "g": 100
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "dry-aloo-capsicum": {
+   "id": "dry-aloo-capsicum",
+   "name": "Dry aloo capsicum",
+   "emoji": "\ud83e\uded1",
+   "cat": "Veg curry",
+   "diet": "veg",
+   "kcal": 100,
+   "protein": 2,
+   "fibre": 2,
+   "take": 0.75,
+   "usualG": 100,
+   "unit": {
+    "kind": "bowl",
+    "label": "bowl",
+    "g": 100
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "papdi-chat": {
+   "id": "papdi-chat",
+   "name": "Papdi chat + imli chutney + dahi",
+   "emoji": "\ud83e\udd59",
+   "cat": "Snack",
+   "diet": "veg",
+   "kcal": 190,
+   "protein": 5,
+   "fibre": 3,
+   "take": 0.7,
+   "usualG": 150,
+   "unit": {
+    "kind": "bowl",
+    "label": "bowl",
+    "g": 150
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "mayo-veg-sandwich": {
+   "id": "mayo-veg-sandwich",
+   "name": "Mayo veg sandwich",
+   "emoji": "\ud83e\udd6a",
+   "cat": "Snack",
+   "diet": "veg",
+   "kcal": 230,
+   "protein": 6,
+   "fibre": 3,
+   "take": 0.8,
+   "usualG": 120,
+   "unit": {
+    "kind": "piece",
+    "label": "sandwich",
+    "g": 120
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "aloo-sandwich": {
+   "id": "aloo-sandwich",
+   "name": "Aloo sandwich",
+   "emoji": "\ud83e\udd6a",
+   "cat": "Snack",
+   "diet": "veg",
+   "kcal": 220,
+   "protein": 5,
+   "fibre": 3,
+   "take": 0.8,
+   "usualG": 120,
+   "unit": {
+    "kind": "piece",
+    "label": "sandwich",
+    "g": 120
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  },
+  "aloo-bonda": {
+   "id": "aloo-bonda",
+   "name": "Aloo bonda",
+   "emoji": "\ud83e\udd54",
+   "cat": "Snack",
+   "diet": "veg",
+   "kcal": 250,
+   "protein": 4,
+   "fibre": 2,
+   "take": 0.8,
+   "usualG": 100,
+   "unit": {
+    "kind": "piece",
+    "label": "bonda",
+    "g": 50
+   },
+   "usualQty": 2.0,
+   "estimate": true
+  },
+  "aloo-tikki": {
+   "id": "aloo-tikki",
+   "name": "Aloo tikki",
+   "emoji": "\ud83e\udd54",
+   "cat": "Snack",
+   "diet": "veg",
+   "kcal": 200,
+   "protein": 4,
+   "fibre": 3,
+   "take": 0.8,
+   "usualG": 100,
+   "unit": {
+    "kind": "piece",
+    "label": "tikki",
+    "g": 50
+   },
+   "usualQty": 2.0,
+   "estimate": true
+  },
+  "jalebi-rabdi": {
+   "id": "jalebi-rabdi",
+   "name": "Jalebi rabdi",
+   "emoji": "\ud83c\udf65",
+   "cat": "Sweet",
+   "diet": "veg",
+   "kcal": 350,
+   "protein": 5,
+   "fibre": 0.5,
+   "take": 0.6,
+   "usualG": 80,
+   "unit": {
+    "kind": "serving",
+    "label": "serving",
+    "g": 80
+   },
+   "usualQty": 1.0,
+   "estimate": true
+  }
+ },
+ "week": {
+  "Mon": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "banana",
+     "slot": "Fruit",
+     "g": 100
+    },
+    {
+     "d": "uttapam-loaded-with-veg",
+     "slot": "Main",
+     "g": 200
+    },
+    {
+     "d": "tomato-chutney",
+     "slot": "Extra",
+     "g": 30
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "onion-laccha",
+     "slot": "Salad",
+     "g": 40
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "jeera-rice",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "mix-vegetable",
+     "slot": "Veg 1",
+     "g": 100
+    },
+    {
+     "d": "green-pumpkin-chatpata",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "dal-tadka-arhar",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "chaach",
+     "slot": "Curd",
+     "g": 150
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "jeera-rice",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "cabbage-matar",
+     "slot": "Veg 1",
+     "g": 100
+    },
+    {
+     "d": "chole-curry",
+     "slot": "Veg 2",
+     "g": 110
+    },
+    {
+     "d": "navratan-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "chickpea-salad",
+     "slot": "Salad",
+     "g": 70
+    },
+    {
+     "d": "thecha",
+     "slot": "Extra",
+     "g": 15
+    },
+    {
+     "d": "appalam",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "jalebi-rabdi",
+     "slot": "Sweet",
+     "g": 80
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "papdi-chat",
+     "slot": "Snack",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "veg-hakka-noodles-with-tofu",
+     "slot": "Snack",
+     "g": 200
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  },
+  "Tue": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "orange",
+     "slot": "Fruit",
+     "g": 130
+    },
+    {
+     "d": "paneer-paratha",
+     "slot": "Main",
+     "g": 140
+    },
+    {
+     "d": "curd-plain",
+     "slot": "Extra",
+     "g": 100
+    },
+    {
+     "d": "green-chutney",
+     "slot": "Extra",
+     "g": 20
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "onion-laccha",
+     "slot": "Salad",
+     "g": 40
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "rajma-masala",
+     "slot": "Veg 1",
+     "g": 120
+    },
+    {
+     "d": "beans-aloo-fry",
+     "slot": "Veg 2",
+     "g": 90
+    },
+    {
+     "d": "navratan-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "sambhar-extra-with-dal",
+     "slot": "Dal",
+     "g": 100
+    },
+    {
+     "d": "curd-plain",
+     "slot": "Curd",
+     "g": 100
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "aloo-tomato-sabji",
+     "slot": "Veg 1",
+     "g": 100
+    },
+    {
+     "d": "black-chana-masala",
+     "slot": "Veg 2",
+     "g": 110
+    },
+    {
+     "d": "akha-masoor-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "onion-laccha",
+     "slot": "Salad",
+     "g": 40
+    },
+    {
+     "d": "tomato-chutney",
+     "slot": "Extra",
+     "g": 30
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "pav-bhaji-whole-wheat-pav",
+     "slot": "Snack",
+     "g": 250
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "chole-kulche",
+     "slot": "Snack",
+     "g": 200
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  },
+  "Wed": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "mosambi",
+     "slot": "Fruit",
+     "g": 130
+    },
+    {
+     "d": "idli",
+     "slot": "Main",
+     "g": 150
+    },
+    {
+     "d": "vada",
+     "slot": "Main",
+     "g": 60
+    },
+    {
+     "d": "omelette-1-egg",
+     "slot": "Main",
+     "g": 60
+    },
+    {
+     "d": "sambhar",
+     "slot": "Extra",
+     "g": 150
+    },
+    {
+     "d": "coconut-chutney",
+     "slot": "Extra",
+     "g": 30
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "kadi-baked-pakore",
+     "slot": "Veg 1",
+     "g": 140
+    },
+    {
+     "d": "aloo-bhujiya",
+     "slot": "Veg 2",
+     "g": 90
+    },
+    {
+     "d": "dal-tadka-arhar",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "raita",
+     "slot": "Curd",
+     "g": 100
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "veg-biryani",
+     "slot": "Rice",
+     "g": 180
+    },
+    {
+     "d": "chicken-biryani",
+     "slot": "Non-veg",
+     "g": 220
+    },
+    {
+     "d": "paneer-lababdar",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "chana-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "vinegar-onion",
+     "slot": "Salad",
+     "g": 30
+    },
+    {
+     "d": "raita",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "gulab-jamun",
+     "slot": "Sweet",
+     "g": 50
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "mayo-veg-sandwich",
+     "slot": "Snack",
+     "g": 120
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "aloo-tikki",
+     "slot": "Snack",
+     "g": 100
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  },
+  "Thu": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "guava",
+     "slot": "Fruit",
+     "g": 100
+    },
+    {
+     "d": "besan-chila",
+     "slot": "Main",
+     "g": 150
+    },
+    {
+     "d": "red-green-chutney",
+     "slot": "Extra",
+     "g": 30
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "onion-laccha",
+     "slot": "Salad",
+     "g": 40
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "onion-rice",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "chole",
+     "slot": "Veg 1",
+     "g": 120
+    },
+    {
+     "d": "cabbage-matar",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "dal-tadka-arhar",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "chaach",
+     "slot": "Curd",
+     "g": 150
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "dry-aloo-capsicum",
+     "slot": "Veg 1",
+     "g": 100
+    },
+    {
+     "d": "lobiya-curry",
+     "slot": "Veg 2",
+     "g": 110
+    },
+    {
+     "d": "dalma",
+     "slot": "Dal",
+     "g": 130
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "garlic-chutney",
+     "slot": "Extra",
+     "g": 20
+    },
+    {
+     "d": "appalam",
+     "slot": "Extra",
+     "g": 8
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "aloo-sandwich",
+     "slot": "Snack",
+     "g": 120
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "misal-pav",
+     "slot": "Snack",
+     "g": 250
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  },
+  "Fri": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "banana",
+     "slot": "Fruit",
+     "g": 100
+    },
+    {
+     "d": "indori-poha-with-peanuts",
+     "slot": "Main",
+     "g": 200
+    },
+    {
+     "d": "omelette-1-egg",
+     "slot": "Main",
+     "g": 60
+    },
+    {
+     "d": "onion-sev-garnish",
+     "slot": "Extra",
+     "g": 15
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "rajma-masala",
+     "slot": "Veg 1",
+     "g": 120
+    },
+    {
+     "d": "lauki-chana",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "dal-makhni",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "curd-plain",
+     "slot": "Curd",
+     "g": 100
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "onion-rice",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "hyderabadi-chicken",
+     "slot": "Non-veg",
+     "g": 200
+    },
+    {
+     "d": "kadhai-paneer",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "akha-masoor-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "fruit-custard",
+     "slot": "Sweet",
+     "g": 100
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "samosa-chat",
+     "slot": "Snack",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "sweet-potato-chat",
+     "slot": "Snack",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  },
+  "Sat": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "orange",
+     "slot": "Fruit",
+     "g": 130
+    },
+    {
+     "d": "aloo-paratha",
+     "slot": "Main",
+     "g": 140
+    },
+    {
+     "d": "curd-plain",
+     "slot": "Extra",
+     "g": 100
+    },
+    {
+     "d": "green-chutney",
+     "slot": "Extra",
+     "g": 20
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "onion-laccha",
+     "slot": "Salad",
+     "g": 40
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "aloo-chokha-fry",
+     "slot": "Veg 1",
+     "g": 90
+    },
+    {
+     "d": "sev-tamatar",
+     "slot": "Veg 2",
+     "g": 80
+    },
+    {
+     "d": "chana-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "sambhar-extra-with-dal",
+     "slot": "Dal",
+     "g": 100
+    },
+    {
+     "d": "lassi",
+     "slot": "Curd",
+     "g": 200
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "veg-fried-rice",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "kadhai-mushroom",
+     "slot": "Veg 1",
+     "g": 100
+    },
+    {
+     "d": "soya-chilli",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "moong-dal",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "chickpea-salad",
+     "slot": "Salad",
+     "g": 70
+    },
+    {
+     "d": "schezwan-chutney",
+     "slot": "Extra",
+     "g": 15
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "whole-wheat-red-pasta-with-veg",
+     "slot": "Snack",
+     "g": 200
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "whole-wheat-white-sauce-pasta-with-veg",
+     "slot": "Snack",
+     "g": 200
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  },
+  "Sun": {
+   "breakfast": [
+    {
+     "d": "bread-brown-white",
+     "slot": "Fixed",
+     "g": 60
+    },
+    {
+     "d": "butter",
+     "slot": "Fixed",
+     "g": 10
+    },
+    {
+     "d": "jam",
+     "slot": "Fixed",
+     "g": 15
+    },
+    {
+     "d": "milk-toned",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Fixed",
+     "g": 150
+    },
+    {
+     "d": "cornflakes",
+     "slot": "Fixed",
+     "g": 30
+    },
+    {
+     "d": "sprouts-moong",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "boiled-egg",
+     "slot": "Fixed",
+     "g": 50
+    },
+    {
+     "d": "guava",
+     "slot": "Fruit",
+     "g": 100
+    },
+    {
+     "d": "masala-dosa-minimal-potato",
+     "slot": "Main",
+     "g": 180
+    },
+    {
+     "d": "sambhar",
+     "slot": "Extra",
+     "g": 150
+    },
+    {
+     "d": "coconut-chutney",
+     "slot": "Extra",
+     "g": 30
+    }
+   ],
+   "lunch": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "cucumber-carrot-salad",
+     "slot": "Salad",
+     "g": 100
+    },
+    {
+     "d": "pickle",
+     "slot": "Extra",
+     "g": 10
+    },
+    {
+     "d": "papad-roasted",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "onion-rice",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "soyabean-curry-chunks-little-aloo",
+     "slot": "Veg 1",
+     "g": 100
+    },
+    {
+     "d": "dahi-tirkari",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "dal-tadka-arhar",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "raita",
+     "slot": "Curd",
+     "g": 100
+    }
+   ],
+   "dinner": [
+    {
+     "d": "roti-whole-wheat",
+     "slot": "Roti",
+     "g": 120
+    },
+    {
+     "d": "plain-rice-cooked",
+     "slot": "Rice",
+     "g": 160
+    },
+    {
+     "d": "mughlai-chicken",
+     "slot": "Non-veg",
+     "g": 200
+    },
+    {
+     "d": "paneer-amritsari",
+     "slot": "Veg 2",
+     "g": 100
+    },
+    {
+     "d": "dal-tadka-arhar",
+     "slot": "Dal",
+     "g": 120
+    },
+    {
+     "d": "onion-laccha",
+     "slot": "Salad",
+     "g": 40
+    },
+    {
+     "d": "appalam",
+     "slot": "Extra",
+     "g": 8
+    },
+    {
+     "d": "ice-cream",
+     "slot": "Sweet",
+     "g": 60
+    }
+   ],
+   "snacksA": [
+    {
+     "d": "aloo-bonda",
+     "slot": "Snack",
+     "g": 100
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ],
+   "snacksB": [
+    {
+     "d": "pani-puri-sprouts-filling",
+     "slot": "Snack",
+     "g": 120
+    },
+    {
+     "d": "tea-coffee-with-milk-and-sugar",
+     "slot": "Beverage",
+     "g": 150
+    }
+   ]
+  }
+ }
+}

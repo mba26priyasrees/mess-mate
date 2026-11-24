@@ -4,8 +4,10 @@ import { Actual, AwayEntry, MealId, MenuItem, Profile, Rsvp, State, WeeklyAway }
 import { addDays, dateKey } from './time';
 import { statusFor, streak as calcStreak } from './status';
 import { fb, fbEnabled } from './firebase';
+import { MANAGER_MODE } from './mode';
+import { setMenuVersion } from './menu';
 import { GoogleAuthProvider, User, createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
-import { collection, deleteDoc, doc, documentId, getDoc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, documentId, getDoc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
 
 const KEY = 'mess.demand.v1';
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -17,7 +19,7 @@ function seed(): State {
     away: [], weekly: [], rsvp: {}, logs: {},
     // demo seed: three recent active days so the streak chip has something to show
     activity: [addDays(today, -3), addDays(today, -2), addDays(today, -1)],
-    overrides: {}, actuals: {}, clockOffsetMin: null,
+    overrides: {}, actuals: {}, clockOffsetMin: null, menuVersion: 'original',
   };
 }
 
@@ -29,7 +31,7 @@ interface Api {
   addWeekly: (w: Omit<WeeklyAway, 'id'>) => void; removeWeekly: (id: string) => void;
   setLog: (date: string, meal: MealId, log: Record<string, number>) => void;
   setProfile: (p: Partial<Profile>) => void;
-  publishMenu: (date: string, meal: MealId, items: MenuItem[] | null) => void;
+  publishMenu: (date: string, meal: MealId, items: MenuItem[] | null, reason?: string) => void;
   setActual: (date: string, meal: MealId, a: Actual) => void;
   setClockOffset: (min: number | null) => void; reset: () => void;
   // Firebase mode
@@ -66,9 +68,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!fbEnabled || !user) return;
     const { db } = fb(); let dead = false; const offs: (() => void)[] = [];
     (async () => {
-      const snap = await getDoc(doc(db, 'users', user.uid));
       const base = seed();
-      const mine = snap.exists() ? (snap.data() as Partial<State>) : { profile: { ...base.profile, name: (user.displayName || 'Student').split(' ')[0] }, activity: [] };
+      const snap = MANAGER_MODE ? null : await getDoc(doc(db, 'users', user.uid));
+      const mine = snap && snap.exists() ? (snap.data() as Partial<State>) : { profile: { ...base.profile, name: (user.displayName || 'Student').split(' ')[0] }, activity: [] };
       if (!dead) { setState(s => ({ ...s, ...mine, profile: { ...base.profile, ...(mine.profile || {}) }, away: mine.away || [], weekly: mine.weekly || [], rsvp: mine.rsvp || {}, logs: mine.logs || {}, activity: mine.activity || [] })); setSynced(true); }
       const em = (user.email || '').toLowerCase();
       const mgr = em ? (await getDoc(doc(db, 'managers', em))).exists() : false;
@@ -77,6 +79,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       offs.push(onSnapshot(query(collection(db, 'menus'), where(documentId(), '>=', from)), qs => {
         const o: State['overrides'] = {}; qs.forEach(d => { o[d.id] = d.data() as State['overrides'][string]; }); setState(s => ({ ...s, overrides: o }));
       }, () => { /* offline or rules: keep default menu */ }));
+      offs.push(onSnapshot(doc(db, 'settings', 'menu'), d => { const v = d.exists() ? d.data()?.version : 'original'; setMenuVersion(v); setState(s => ({ ...s, menuVersion: v === 'calorie' ? 'calorie' : 'original' })); }, () => { /* default */ }));
       if (mgr) offs.push(onSnapshot(query(collection(db, 'actuals'), where(documentId(), '>=', addDays(from, -14))), qs => {
         const a: State['actuals'] = {}; qs.forEach(d => { const [dt, m] = d.id.split('_'); a[`${dt}|${m}`] = d.data() as Actual; }); setState(s => ({ ...s, actuals: a }));
       }, () => { /* ignore */ }));
@@ -86,7 +89,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // ---- cloud: save this student's data (debounced; old entries pruned so the document stays small) ----
   useEffect(() => {
-    if (!fbEnabled || !user || !synced) return;
+    if (!fbEnabled || !user || !synced || MANAGER_MODE) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
       const cut = addDays(dateKey(new Date()), -45); const keep = <T,>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([k]) => k.split('|')[0] >= cut));
@@ -112,9 +115,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     removeWeekly: id => plain(s => ({ ...s, weekly: s.weekly.filter(a => a.id !== id) })),
     setLog: (date, meal, log) => mutate(s => ({ ...s, logs: { ...s.logs, [`${date}|${meal}`]: log } })),
     setProfile: p => plain(s => ({ ...s, profile: { ...s.profile, ...p } })),
-    publishMenu: (date, meal, items) => {
+    publishMenu: (date, meal, items, reason) => {
       const day = { ...(state.overrides[date] || {}) }; if (items) day[meal] = items; else delete day[meal];
       plain(s => { const o = { ...s.overrides }; if (Object.keys(day).length) o[date] = day; else delete o[date]; return { ...s, overrides: o }; });
+      if (fbEnabled && isManager) addDoc(collection(fb().db, 'menuLog'), { date, meal, reason: reason || '', reset: !items, items: items || null, by: user?.email ?? null, at: Date.now() }).catch(() => { /* ignore */ });
       if (fbEnabled && isManager) { const r = doc(fb().db, 'menus', date); (Object.keys(day).length ? setDoc(r, day) : deleteDoc(r)).catch(() => { /* queued offline */ }); }
     },
     setActual: (date, meal, a) => {

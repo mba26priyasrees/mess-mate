@@ -1,0 +1,12 @@
+import fs from 'fs';
+import { newState, learn } from '../src/agent/engine';
+import { planDay } from '../src/agent/plan';
+import { validateActual } from '../src/agent/validate';
+const P = JSON.parse(fs.readFileSync(__dirname + '/parity.json', 'utf8'));
+const c = { dateOf: (j: number) => P.dates[j], flagOf: (j: number) => P.flag[j], sigAt: (j: number, m: string) => P.sig[`${j}|${m}`] };
+const s = newState(); const p = planDay(s, c, 0);
+console.log(p.lowData, p.note); console.log(p.meals.lunch!.expectedDiners, p.meals.lunch!.likelyLow, p.meals.lunch!.likelyHigh, p.meals.lunch!.lines[0]);
+console.log(p.purchases.dairy);
+console.log(JSON.stringify(validateActual({ served: 1200, dishes: [{ dishId: 'x', cookedKg: 10, leftoverKg: 12 }] })));
+console.log(JSON.stringify(validateActual({ served: 0, dishes: [] })), JSON.stringify(validateActual({ served: 900, dishes: [{ dishId: 'x', cookedKg: 10, leftoverKg: 1 }] })));
+console.log('state json bytes', JSON.stringify(s).length);

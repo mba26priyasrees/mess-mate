@@ -22,5 +22,6 @@ export interface State {
   activity: string[];                            // dates with any action
   overrides: Record<string, Partial<Record<MealId, MenuItem[]>>>; // manager-published menus by date
   actuals: Record<string, Actual>;
+  menuVersion: 'original' | 'calorie';
   clockOffsetMin: number | null;                 // demo clock: minutes from real now
 }

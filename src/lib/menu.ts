@@ -1,13 +1,18 @@
 import raw from '@/data/menu.generated.json';
+import orig from '@/data/menu.original.json';
 import { Dish, DayMenu, MealId, MenuItem, State } from './types';
 import { weekdayShort, weekOfMonthVariant } from './time';
 
-export const DISHES = raw.dishes as unknown as Record<string, Dish>;
-const WEEK = raw.week as unknown as Record<string, { breakfast: MenuItem[]; lunch: MenuItem[]; dinner: MenuItem[]; snacksA: MenuItem[]; snacksB: MenuItem[] }>;
+export const DISHES = { ...(raw.dishes as unknown as Record<string, Dish>), ...(orig.dishes as unknown as Record<string, Dish>) };
+type Wk = Record<string, { breakfast: MenuItem[]; lunch: MenuItem[]; dinner: MenuItem[]; snacksA: MenuItem[]; snacksB: MenuItem[] }>;
+const WEEKS: Record<string, Wk> = { original: orig.week as never, calorie: raw.week as never };
+let version = 'original';
+export const setMenuVersion = (v?: string) => { version = v === 'calorie' ? 'calorie' : 'original'; };
+export const getMenuVersion = () => version;
 export const ALL_DISHES = Object.values(DISHES).sort((a, b) => a.name.localeCompare(b.name));
 
 export function defaultMenu(date: string): DayMenu {
-  const w = WEEK[weekdayShort(date)];
+  const w = WEEKS[version][weekdayShort(date)];
   return { breakfast: w.breakfast, lunch: w.lunch, snacks: weekOfMonthVariant(date) === 'A' ? w.snacksA : w.snacksB, dinner: w.dinner };
 }
 export function menuFor(date: string, meal: MealId, overrides: State['overrides']): MenuItem[] {
