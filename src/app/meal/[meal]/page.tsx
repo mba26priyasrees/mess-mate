@@ -25,6 +25,7 @@ function Inner() {
   const s = app.statusFor(date, m.id); const cut = cutoffAt(date, m); const closed = now >= cut;
   const saved = !!state.logs[key];
   const rsvp = (v: 'in' | 'out') => { app.setRsvp(date, m.id, s.via === 'rsvp' && s.kind === v ? null : v); toast.show(v === 'in' ? 'Counted in 🙌' : 'Noted'); };
+  const vote = (id: string, v: 1 | -1) => { const r = app.setVote(date, m.id, id, v); toast.show(r === 'nopoints' ? 'Out of streak points. Log meals to earn more 🔥' : 'Vote counted 🔥 −1 point'); };
   const step = (d: Dish, dir: 1 | -1) => setDraft(x => {
     const inc = gmode[d.id] ? 10 : d.unit.g * (d.unit.kind === 'piece' ? 1 : 0.5);
     return { ...x, [d.id]: Math.max(0, Math.round(((x[d.id] ?? 0) + dir * inc) * 10) / 10) };
@@ -50,6 +51,7 @@ function Inner() {
         <div className="kc">{closed ? 'RSVP window closed. You can still eat at the counter, nobody is turned away.' : `RSVP closes at ${fmtTime(cut)} (in ${untilText(cut.getTime() - now.getTime())})`}</div>
       </div>
 
+      {items.length > 0 && <div className="pts"><span className="f">🔥</span><b>{app.points}</b> streak points<small>Each new vote costs 1. Log meals to earn more.</small></div>}
       {items.length === 0 && <div className="card">Menu not published yet.</div>}
       {state.profile.tracking && items.length > 0 && <>
         <div className="sec"><h3>What did you eat?</h3><button className="chip" onClick={() => { setDraft(defaults); toast.show('Back to usual plate'); }}>↺ Same as usual</button></div>
@@ -64,6 +66,10 @@ function Inner() {
               <div className="e">{d.emoji}</div>
               <div className="n"><b><span className={`vd ${d.diet}`} />{d.name}</b>
                 <small>{state.profile.tracking ? `${Math.round(kcalOf(d, g))} kcal · ${Math.round(proteinOf(d, g) * 10) / 10} g protein` : `usual: ${qtyLabel(d, i.g)} · ${Math.round(kcalOf(d, i.g))} kcal`}</small>
+              </div>
+              <div className="vote">
+                <button className={state.votes[`${date}|${meal}|${d.id}`] === 1 ? 'on up' : ''} onClick={() => vote(d.id, 1)} aria-label="Upvote">👍 <i>{app.tally[d.id]?.up ?? 0}</i></button>
+                <button className={state.votes[`${date}|${meal}|${d.id}`] === -1 ? 'on down' : ''} onClick={() => vote(d.id, -1)} aria-label="Downvote">👎 <i>{app.tally[d.id]?.down ?? 0}</i></button>
               </div>
               {state.profile.tracking && <div className="ctrl">
                 <button className="unit-toggle" onClick={() => setGmode(x => ({ ...x, [d.id]: !x[d.id] }))}>{gmode[d.id] ? `switch to ${d.unit.label}s` : 'switch to grams'}</button>

@@ -28,6 +28,7 @@ service cloud.firestore {
     match /overrides/{id} { allow read, create: if isManager(); allow update, delete: if false; }
     match /agent/{id}   { allow read: if isManager(); allow write: if false; }
     match /settings/{id} { allow read: if signedIn(); allow write: if isManager(); }
+    match /dishVotes/{id} { allow read: if signedIn(); allow write: if signedIn() && request.resource.data.keys().hasOnly(['up','down']); }
     match /menuLog/{id} { allow read, create: if isManager(); }
     match /{document=**} { allow read, write: if false; }
   }

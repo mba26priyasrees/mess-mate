@@ -103,3 +103,10 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}.t td{padding:7px 4px
 .dish .ctrl .unit-toggle{margin:0}
 .t td{white-space:nowrap}.t td:first-child{white-space:normal}.kpi b{font-size:18px;white-space:nowrap}
 .row>*{min-width:0}.field{min-width:0;max-width:100%}label{display:block}input[type=date].field{padding:10px}
+
+.vote{display:flex;gap:6px;margin-left:auto;flex-shrink:0}
+.vote button{border:1.5px solid var(--line,#dfe9e3);background:#fff;border-radius:999px;padding:6px 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:4px}
+.vote button i{font-style:normal;font-size:12px;color:var(--ink2)}
+.vote button.on.up{background:#dff2e8;border-color:#1f6f54}.vote button.on.down{background:#fde4de;border-color:#e8725a}
+.pts{display:flex;align-items:center;gap:8px;background:var(--tint-saffron);padding:10px 14px;border-radius:14px;margin:10px 0;font-size:14px;flex-wrap:wrap}
+.pts b{font-size:18px}.pts small{flex-basis:100%;font-size:11.5px;color:var(--ink2)}

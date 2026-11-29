@@ -20,6 +20,7 @@ export interface State {
   rsvp: Record<string, Rsvp>;                    // "date|meal"
   logs: Record<string, Record<string, number>>;  // "date|meal" -> dishId -> grams
   activity: string[];                            // dates with any action
+  votes: Record<string, 1 | -1>;                 // "date|meal|dishId" -> up/down (each new vote costs 1 streak point)
   overrides: Record<string, Partial<Record<MealId, MenuItem[]>>>; // manager-published menus by date
   actuals: Record<string, Actual>;
   menuVersion: 'original' | 'calorie';

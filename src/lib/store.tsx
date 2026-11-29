@@ -7,7 +7,7 @@ import { fb, fbEnabled } from './firebase';
 import { MANAGER_MODE } from './mode';
 import { setMenuVersion } from './menu';
 import { GoogleAuthProvider, User, createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
-import { addDoc, collection, deleteDoc, doc, documentId, getDoc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
+import { addDoc, increment, collection, deleteDoc, doc, documentId, getDoc, onSnapshot, query, setDoc, where } from 'firebase/firestore';
 
 const KEY = 'mess.demand.v1';
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -16,7 +16,7 @@ function seed(): State {
   const today = dateKey(new Date());
   return {
     profile: { name: 'Priya', diet: 'egg', tracking: true, kcalLow: 2000, kcalHigh: 2450 },
-    away: [], weekly: [], rsvp: {}, logs: {},
+    away: [], weekly: [], rsvp: {}, logs: {}, votes: {},
     // demo seed: three recent active days so the streak chip has something to show
     activity: [addDays(today, -3), addDays(today, -2), addDays(today, -1)],
     overrides: {}, actuals: {}, clockOffsetMin: null, menuVersion: 'original',
@@ -25,6 +25,7 @@ function seed(): State {
 
 interface Api {
   state: State; now: Date; today: string; streak: number;
+  points: number; tally: Record<string, { up: number; down: number }>; setVote: (date: string, meal: MealId, dish: string, v: 1 | -1) => 'ok' | 'nopoints';
   statusFor: (date: string, meal: MealId) => ReturnType<typeof statusFor>;
   setRsvp: (date: string, meal: MealId, v: Rsvp | null) => void;
   addAway: (e: Omit<AwayEntry, 'id'>) => void; removeAway: (id: string) => void;
@@ -48,6 +49,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [tick, setTick] = useState(0);
   const [user, setUser] = useState<User | null>(null);
   const [isManager, setIsManager] = useState(false);
+  const [tally, setTally] = useState<Record<string, { up: number; down: number }>>({});
   const [synced, setSynced] = useState(false);          // true once this user's cloud data has been loaded
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -71,7 +73,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const base = seed();
       const snap = MANAGER_MODE ? null : await getDoc(doc(db, 'users', user.uid));
       const mine = snap && snap.exists() ? (snap.data() as Partial<State>) : { profile: { ...base.profile, name: (user.displayName || 'Student').split(' ')[0] }, activity: [] };
-      if (!dead) { setState(s => ({ ...s, ...mine, profile: { ...base.profile, ...(mine.profile || {}) }, away: mine.away || [], weekly: mine.weekly || [], rsvp: mine.rsvp || {}, logs: mine.logs || {}, activity: mine.activity || [] })); setSynced(true); }
+      if (!dead) { setState(s => ({ ...s, ...mine, profile: { ...base.profile, ...(mine.profile || {}) }, away: mine.away || [], weekly: mine.weekly || [], rsvp: mine.rsvp || {}, logs: mine.logs || {}, votes: mine.votes || {}, activity: mine.activity || [] })); setSynced(true); }
       const em = (user.email || '').toLowerCase();
       const mgr = em ? (await getDoc(doc(db, 'managers', em))).exists() : false;
       if (dead) return; setIsManager(mgr);
@@ -80,6 +82,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const o: State['overrides'] = {}; qs.forEach(d => { o[d.id] = d.data() as State['overrides'][string]; }); setState(s => ({ ...s, overrides: o }));
       }, () => { /* offline or rules: keep default menu */ }));
       offs.push(onSnapshot(doc(db, 'settings', 'menu'), d => { const v = d.exists() ? d.data()?.version : 'original'; setMenuVersion(v); setState(s => ({ ...s, menuVersion: v === 'calorie' ? 'calorie' : 'original' })); }, () => { /* default */ }));
+      offs.push(onSnapshot(collection(db, 'dishVotes'), qs => {
+        const t: Record<string, { up: number; down: number }> = {}; qs.forEach(d => { const x = d.data(); t[d.id] = { up: x.up || 0, down: x.down || 0 }; }); setTally(t);
+      }, () => { /* ignore */ }));
       if (mgr) offs.push(onSnapshot(query(collection(db, 'actuals'), where(documentId(), '>=', addDays(from, -14))), qs => {
         const a: State['actuals'] = {}; qs.forEach(d => { const [dt, m] = d.id.split('_'); a[`${dt}|${m}`] = d.data() as Actual; }); setState(s => ({ ...s, actuals: a }));
       }, () => { /* ignore */ }));
@@ -93,11 +98,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
       const cut = addDays(dateKey(new Date()), -45); const keep = <T,>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([k]) => k.split('|')[0] >= cut));
-      const { profile, away, weekly, rsvp, logs, activity } = state;
-      setDoc(doc(fb().db, 'users', user.uid), { profile, away, weekly, rsvp: keep(rsvp), logs: keep(logs), activity: activity.slice(-120), updatedAt: Date.now() }).catch(() => { /* queued offline */ });
+      const { profile, away, weekly, rsvp, logs, activity, votes } = state;
+      setDoc(doc(fb().db, 'users', user.uid), { profile, away, weekly, rsvp: keep(rsvp), logs: keep(logs), votes: keep(votes), activity: activity.slice(-120), updatedAt: Date.now() }).catch(() => { /* queued offline */ });
     }, 900);
     return () => { if (saveTimer.current) clearTimeout(saveTimer.current); };
-  }, [state.profile, state.away, state.weekly, state.rsvp, state.logs, state.activity, user, synced]); // eslint-disable-line
+  }, [state.profile, state.away, state.weekly, state.rsvp, state.logs, state.votes, state.activity, user, synced]); // eslint-disable-line
 
   const now = useMemo(() => new Date(Date.now() + (state.clockOffsetMin ?? 0) * 60000), [state.clockOffsetMin, tick]); // eslint-disable-line
   const today = dateKey(now);
@@ -105,8 +110,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState(s => { const n = fn(s); const d = activeOn ?? dateKey(new Date(Date.now() + (s.clockOffsetMin ?? 0) * 60000)); return n.activity.includes(d) ? n : { ...n, activity: [...n.activity, d] }; }), []);
   const plain = useCallback((fn: (s: State) => State) => setState(fn), []);
 
+  const localTally = useMemo(() => { if (fbEnabled) return tally; const t: Record<string, { up: number; down: number }> = {}; for (const [k, v] of Object.entries(state.votes)) { const d = k.split('|')[2]; (t[d] ||= { up: 0, down: 0 }); if (v === 1) t[d].up++; else t[d].down++; } return t; }, [tally, state.votes]);
   const api: Api = {
     state, now, today, streak: calcStreak(state.activity, today, addDays),
+    points: Math.max(0, state.activity.length - Object.keys(state.votes).length), tally: localTally,
+    setVote: (date, meal, dish, v) => {
+      const k = `${date}|${meal}|${dish}`; const prev: number = state.votes[k] ?? 0; const next: number = prev === v ? 0 : v;
+      if (prev === 0 && next !== 0 && Math.max(0, state.activity.length - Object.keys(state.votes).length) < 1) return 'nopoints';
+      plain(s => { const o = { ...s.votes }; if (next === 0) delete o[k]; else o[k] = next as 1 | -1; return { ...s, votes: o }; });
+      const du = (next === 1 ? 1 : 0) - (prev === 1 ? 1 : 0), dd = (next === -1 ? 1 : 0) - (prev === -1 ? 1 : 0);
+      if (fbEnabled && user) setDoc(doc(fb().db, 'dishVotes', dish), { up: increment(du), down: increment(dd) }, { merge: true }).catch(() => { /* ignore */ });
+      return 'ok';
+    },
     statusFor: (d, m) => statusFor(d, m, state),
     setRsvp: (date, meal, v) => mutate(s => { const r = { ...s.rsvp }; if (v) r[`${date}|${meal}`] = v; else delete r[`${date}|${meal}`]; return { ...s, rsvp: r }; }),
     addAway: e => mutate(s => ({ ...s, away: [...s.away, { ...e, id: uid() }] })),
